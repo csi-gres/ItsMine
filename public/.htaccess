@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------
+# CSI GRIET — Apache config for the static build
+# Upload this file to the same folder as index.html
+# ---------------------------------------------------------------
+
+# Serve index.html for the site root
+DirectoryIndex index.html
+
+# Don't let Apache guess other file names (it would hide real 404s)
+Options -MultiViews -Indexes
+
+# Old links (/events, /team, /certificates/verify/123 ...) no longer exist because the
+# site now uses #/ links. Show the "link has changed" page, which redirects visitors.
+# If the site lives in a sub-folder, change to e.g.:  ErrorDocument 404 /your-folder/404.html
+ErrorDocument 404 /404.html
+
+# Correct file types
+<IfModule mod_mime.c>
+  AddType application/pdf .pdf
+  AddType application/manifest+json .json
+  AddType font/woff2 .woff2
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Caching: hashed build files can be cached for a year; the HTML pages must stay fresh
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png  "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css   "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 week"
+  ExpiresByType text/html  "access plus 0 seconds"
+</IfModule>

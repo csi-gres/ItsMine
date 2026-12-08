@@ -1,0 +1,64 @@
+.ub {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 26px;
+}
+.ub--loading { display: block; }
+
+.ub__pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 7px 8px 7px 8px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  max-width: min(78vw, 560px);
+}
+.ub__pill:hover {
+  border-color: var(--csi-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.ub__tag {
+  flex-shrink: 0;
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: 999px; color: #fff;
+}
+.ub__tag--new { background: var(--csi-accent); }
+.ub__tag--event { background: var(--csi-blue); }
+.ub__tag--deadline { background: #D64545; }
+.ub__tag--alert { background: #E08A1E; }
+.ub__tag--announce { background: var(--csi-electric); }
+
+.ub__text {
+  font-size: 0.86rem; font-weight: 600; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ub__date { font-size: 0.76rem; color: var(--muted-2); flex-shrink: 0; }
+.ub__arrow { font-size: 0.7rem; color: var(--muted-2); flex-shrink: 0; margin-left: 2px; }
+
+.ub__controls { display: flex; align-items: center; gap: 6px; }
+.ub__nav {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.68rem;
+  background: rgba(13,36,99,0.05);
+  transition: var(--transition);
+}
+.ub__nav:hover { background: var(--csi-blue); color: #fff; }
+
+.ub__dots { display: flex; gap: 5px; }
+.ub__dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--border-strong);
+  transition: var(--transition);
+}
+.ub__dot.is-active { background: var(--csi-blue); width: 16px; border-radius: 3px; }
+
+@media (max-width: 680px) {
+  .ub { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ub__pill { max-width: 100%; }
+  .ub__text { max-width: 180px; }
+  .ub__controls { order: 2; }
+}
