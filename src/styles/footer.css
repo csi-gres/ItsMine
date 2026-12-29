@@ -177,6 +177,34 @@
 .footer-credit,
 .footer-help-link { color: #6b789f; font-size: 0.76rem; line-height: 1.6; }
 .footer-credit strong { color: #dfe4f0; font-weight: 700; }
+.footer-bottom-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.footer-visitor-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+.footer-visitor-label {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 500;
+}
+.footer-visitor-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+.footer-visitor-link img {
+  display: block;
+}
 .footer-help-link { display: inline-flex; align-items: center; gap: 8px; transition: color 0.2s ease; }
 .footer-help-link:hover { color: #fff; }
 

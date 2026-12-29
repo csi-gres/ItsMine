@@ -134,7 +134,26 @@ export default function Footer() {
       <div className="footer-bottom-v2">
         <div className="footer-bottom-inner container">
           <div className="footer-copy">&copy; {new Date().getFullYear()} CSI GRIET. All rights reserved.</div>
-          <Link className="footer-help-link" to="/help"><i className="fa-solid fa-circle-question" /> Help &amp; Docs</Link>
+          <div className="footer-bottom-meta">
+            <div className="footer-visitor-count">
+              <span className="footer-visitor-label">Visitors</span>
+              <a
+                className="footer-visitor-link"
+                href="https://www.hitwebcounter.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Web Counter"
+              >
+                <img
+                  src="https://www.hitwebcounter.com/counter/counter.php?page=21533200&style=0006&nbdigits=5&type=page"
+                  alt="Web Counter"
+                  decoding="async"
+                  style={{ border: 0, maxWidth: '100%', height: 'auto' }}
+                />
+              </a>
+            </div>
+            <Link className="footer-help-link" to="/help"><i className="fa-solid fa-circle-question" /> Help &amp; Docs</Link>
+          </div>
           <div className="footer-credit">Built by <strong>Umesh</strong> <span aria-hidden="true">·</span> Maintained by <strong>Uday</strong></div>
         </div>
       </div>
