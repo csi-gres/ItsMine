@@ -7,6 +7,7 @@ import CookieConsent from './CookieConsent';
 export default function Layout() {
   const location = useLocation();
   const mainRef = useRef(null);
+  const isWorkshop = location.pathname.replace(/\/+$/, '') === '/workshop';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -58,14 +59,14 @@ export default function Layout() {
 
   return (
     <>
-      <Nav />
+      {!isWorkshop && <Nav />}
       <main id="app" ref={mainRef}>
         <div className="page-enter" key={location.pathname}>
           <Outlet />
         </div>
       </main>
-      <Footer />
-      <CookieConsent />
+      {!isWorkshop && <Footer />}
+      {!isWorkshop && <CookieConsent />}
     </>
   );
 }

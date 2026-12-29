@@ -7,8 +7,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  padding: 10px max(24px, calc((100vw - 1240px) / 2));
+  gap: 24px;
+  padding: 10px max(24px, calc((100vw - 1500px) / 2));
   background: #fff;
   border-bottom: 1px solid #dfe4f0;
   box-shadow: 0 3px 12px rgba(13, 30, 58, 0.035);
@@ -272,14 +272,10 @@ body.menu-open { overflow: hidden; }
   text-align: center;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1279px) {
   #nav { gap: 16px; }
   .nav-links { display: none; }
   .nav-hamburger { display: flex; }
-}
-
-@media (min-width: 1121px) and (max-width: 1280px) {
-  .nav-link { padding: 9px 8px; font-size: 0.78rem; }
 }
 
 @media (max-width: 600px) {

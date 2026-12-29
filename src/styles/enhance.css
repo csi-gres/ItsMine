@@ -707,8 +707,8 @@
 
 /* ---------- Nav: keep the brand text and the links apart ---------- */
 @media (min-width: 1121px) {
-  #nav { gap: clamp(28px, 3vw, 56px); }
-  .nav-brand { flex: 0 1 auto; min-width: 0; }
+  #nav { gap: 1.5rem; }
+  .nav-brand { flex: 0 0 auto; min-width: 0; }
   .nav-brand-name { white-space: nowrap; }
   /* the long institute line wraps into two short lines instead of pushing into the links */
   .nav-brand-sub { max-width: 200px; white-space: normal; }

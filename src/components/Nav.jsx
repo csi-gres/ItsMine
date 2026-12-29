@@ -5,13 +5,12 @@ import AnnouncementBar from './AnnouncementBar';
 
 const links = [
   { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About Us' },
+  { to: '/workshop', label: 'Workshop' },
   { to: '/events', label: 'Events' },
   { to: '/reports', label: 'Reports' },
   { to: '/magazine', label: 'Magazine' },
   { to: '/team', label: 'Our Team' },
   { to: '/alumni', label: 'Alumni' },
-  { to: '/help', label: 'Help' },
   { to: '/certificates', label: 'Certificates', cta: true },
 ];
 
@@ -59,15 +58,21 @@ export default function Nav() {
         </NavLink>
 
         <ul className="nav-links" role="list">
-          {links.map(({ to, label, end, cta }) => (
-            <li key={to}>
-              <NavLink
-                to={to}
-                end={end}
-                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}${cta ? ' nav-cta' : ''}`}
-              >
-                {label}
-              </NavLink>
+          {links.map(({ to, href, label, end, cta }) => (
+            <li key={to || href}>
+              {href ? (
+                <a href={href} target="_blank" rel="noopener noreferrer" className={`nav-link${cta ? ' nav-cta' : ''}`}>
+                  {label}
+                </a>
+              ) : (
+                <NavLink
+                  to={to}
+                  end={end}
+                  className={({ isActive }) => `nav-link${isActive ? ' active' : ''}${cta ? ' nav-cta' : ''}`}
+                >
+                  {label}
+                </NavLink>
+              )}
             </li>
           ))}
         </ul>
@@ -95,19 +100,34 @@ export default function Nav() {
           </button>
         </div>
         <nav className="mobile-menu-links" aria-label="Mobile navigation">
-          {links.map(({ to, label, end, cta }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}${cta ? ' nav-cta' : ''}`}
-              onClick={closeMenu}
-              tabIndex={menuOpen ? 0 : -1}
-            >
-              {label}
-              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-            </NavLink>
-          ))}
+          {links.map(({ to, href, label, end, cta }) => {
+            const className = `nav-link${cta ? ' nav-cta' : ''}`;
+            const menuItemContent = <>{label}<i className="fa-solid fa-arrow-right" aria-hidden="true" /></>;
+            return href ? (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={className}
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                {menuItemContent}
+              </a>
+            ) : (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) => `${className}${isActive ? ' active' : ''}`}
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                {menuItemContent}
+              </NavLink>
+            );
+          })}
         </nav>
         <div className="mobile-menu-footer">COMPUTER SOCIETY OF INDIA · GRIET</div>
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function getConsent() {
   const match = document.cookie.match(/(?:^|; )csi_cookie_consent=([^;]*)/);
@@ -41,7 +42,7 @@ export default function CookieConsent() {
           </div>
         </div>
       )}
-      {choice && <button type="button" className="cookie-float-btn" aria-label="Cookie settings" onClick={() => setBannerOpen(true)}><i className="fa-solid fa-cookie-bite" /></button>}
+      <Link to="/help" className="cookie-float-btn" aria-label="Help and Documentation" title="Help"><i className="fa-solid fa-circle-question" /></Link>
       <div className={`tm-overlay cookie-modal-overlay${modalOpen ? ' open' : ''}`} role="dialog" aria-modal="true" aria-label="Cookie information" onMouseDown={(event) => { if (event.target === event.currentTarget) setModalOpen(false); }}>
         {modalOpen && (
           <div className="tm-modal cookie-modal">

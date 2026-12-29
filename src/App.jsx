@@ -12,6 +12,7 @@ import CertificateVerification from './pages/CertificateVerification';
 import Help from './pages/Help';
 import Reports from './pages/Reports';
 import Magazine from './pages/Magazine';
+import Workshop from './pages/Workshop';
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/reports" element={<Reports />} />
         <Route path="/magazine" element={<Magazine />} />
         <Route path="/magazine/:issueId" element={<Magazine />} />
+        <Route path="/workshop" element={<Workshop />} />
         <Route path="/help" element={<Help />} />
         <Route path="*" element={<div className="container empty-state"><h3>Page not found</h3></div>} />
       </Route>
