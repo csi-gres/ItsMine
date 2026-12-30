@@ -10,7 +10,6 @@ import './styles/sections.css';
 import './styles/about.css';
 import './styles/pages.css';
 import './styles/components.css';
-import './styles/cookie.css';
 import './styles/footer.css';
 import './styles/responsive.css';
 import './styles/replica-overrides.css';

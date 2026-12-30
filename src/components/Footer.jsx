@@ -114,7 +114,8 @@ export default function Footer() {
         <div className="footer-actions-col">
           <div className="footer-col-heading">Explore</div>
           <nav className="footer-nav-list" aria-label="Site links">
-            <Link className="footer-nav-item" to="/about">About Us</Link>
+            <Link className="footer-nav-item" to="/" state={{ scrollTo: 'about' }}>About Us</Link>
+            <Link className="footer-nav-item" to="/event-portal">Event Registration Portal</Link>
             <Link className="footer-nav-item" to="/magazine">CSI E-Magazine</Link>
             <Link className="footer-nav-item" to="/team">Team</Link>
             <Link className="footer-nav-item" to="/alumni">Alumni</Link>
@@ -152,7 +153,7 @@ export default function Footer() {
                 />
               </a>
             </div>
-            <Link className="footer-help-link" to="/help"><i className="fa-solid fa-circle-question" /> Help &amp; Docs</Link>
+            <Link className="footer-help-link" to="/help"><i className="fa-solid fa-circle-question" /> Help</Link>
           </div>
           <div className="footer-credit">Built by <strong>Umesh</strong> <span aria-hidden="true">·</span> Maintained by <strong>Uday</strong></div>
         </div>

@@ -12,10 +12,23 @@ import CertificateVerification from './pages/CertificateVerification';
 import Help from './pages/Help';
 import Reports from './pages/Reports';
 import Magazine from './pages/Magazine';
+import PortalLayout from './pages/portal/PortalLayout';
+import PortalHome from './pages/portal/PortalHome';
+import PortalRegister from './pages/portal/PortalRegister';
+import PortalStatus from './pages/portal/PortalStatus';
 
 export default function App() {
   return (
     <Routes>
+      {/* Standalone Event Registration Portal — completely separate site shell */}
+      <Route path="/event-portal" element={<PortalLayout />}>
+        <Route index element={<PortalHome />} />
+        <Route path="register" element={<PortalRegister />} />
+        <Route path="status" element={<PortalStatus />} />
+        <Route path="*" element={<PortalHome />} />
+      </Route>
+
+      {/* Main CSI GRIET Chapter Site */}
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

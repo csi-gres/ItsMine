@@ -705,12 +705,53 @@
   .rp-search input { width: 100%; }
 }
 
-/* ---------- Nav: keep the brand text and the links apart ---------- */
-@media (min-width: 1121px) {
-  #nav { gap: clamp(28px, 3vw, 56px); }
-  .nav-brand { flex: 0 1 auto; min-width: 0; }
+/* ---------- Nav: keep the brand text and the links generously apart ---------- */
+@media (min-width: 1221px) {
+  #nav { gap: clamp(48px, 6vw, 108px); }
+  .nav-brand { flex: 0 0 auto; min-width: 0; }
   .nav-brand-name { white-space: nowrap; }
-  /* the long institute line wraps into two short lines instead of pushing into the links */
-  .nav-brand-sub { max-width: 200px; white-space: normal; }
-  .nav-links { flex: 0 0 auto; margin-left: auto; padding-left: 8px; }
+  .nav-brand-sub { max-width: none; white-space: nowrap; }
+  .nav-links { flex: 0 0 auto; margin-left: auto; padding-left: 16px; }
+}
+
+/* ---------- Bottom-left floating Help button (main CSI site) ---------- */
+.help-float-btn {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1px solid #0a2463;
+  border-radius: 999px;
+  background: rgba(10, 36, 99, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 26px -10px rgba(10, 36, 99, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.help-float-btn i {
+  font-size: 0.95rem;
+}
+
+.help-float-btn:hover {
+  background: #fff;
+  color: #0a2463;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .help-float-btn {
+    left: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+    font-size: 0.78rem;
+  }
 }

@@ -1,16 +1,16 @@
 import { useEffect, useRef } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import Nav from './Nav';
 import Footer from './Footer';
-import CookieConsent from './CookieConsent';
 
 export default function Layout() {
   const location = useLocation();
   const mainRef = useRef(null);
 
   useEffect(() => {
+    if (location.state?.scrollTo) return;
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [location.pathname, location.state]);
 
   // Scroll-reveal: any element with [data-reveal] fades/slides in once it enters the viewport.
   // A MutationObserver picks up elements that mount later (after Supabase data arrives).
@@ -65,7 +65,12 @@ export default function Layout() {
         </div>
       </main>
       <Footer />
-      <CookieConsent />
+      {location.pathname !== '/help' && (
+        <Link to="/help" className="help-float-btn" aria-label="Help">
+          <i className="fa-solid fa-circle-question" aria-hidden="true" />
+          <span>Help</span>
+        </Link>
+      )}
     </>
   );
 }

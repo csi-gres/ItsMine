@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { sb, cache } from '../lib/supabase';
 import { formatEventDate, parseEventDate } from '../lib/dates';
 import { Skeleton, SkeletonGrid } from '../components/Skeleton';
 import MemoryDeck from '../components/MemoryDeck';
+import AboutSection from '../components/AboutSection';
 
 const fallbackImage = 'https://res.cloudinary.com/v1oq5wok/image/upload/f_auto/q_auto/LETTER_OF_UNDERTAKING.png';
 const metrics = [
@@ -52,11 +53,21 @@ function CountUp({ to, duration = 1400 }) {
 }
 
 export default function Home() {
+  const location = useLocation();
   const [hero, setHero] = useState(null);
   const [events, setEvents] = useState([]);
   const [error, setError] = useState('');
   const [heroLoading, setHeroLoading] = useState(!cache.get('hero_section_v2'));
   const [eventsLoading, setEventsLoading] = useState(!cache.get('bento_events'));
+
+  useEffect(() => {
+    const target = location.state?.scrollTo;
+    if (!target) return undefined;
+    const timer = window.setTimeout(() => {
+      document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [location.state]);
 
   useEffect(() => {
     let active = true;
@@ -153,7 +164,13 @@ export default function Home() {
               <p className="hero-sub">We are the premier student technology chapter at GRIET — building engineers, leaders, and innovators through hands-on events, mentorship, and a thriving technical community.</p>
               <div className="hero-actions">
                 <Link className="btn-primary" to="/events"><i className="fa-solid fa-calendar-days" /> {hero?.btn1_label || 'Explore Events'}</Link>
-                <Link className="btn-ghost" to="/about"><i className="fa-solid fa-arrow-right" /> About CSI GRIET</Link>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                >
+                  <i className="fa-solid fa-arrow-down" /> About CSI GRIET
+                </button>
               </div>
             </div>
           </div>
@@ -170,6 +187,8 @@ export default function Home() {
           ))}
         </div></div>
       </section>
+
+      <AboutSection />
 
       <section className="events-section" aria-label="Recent events">
         <div className="container">

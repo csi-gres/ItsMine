@@ -5,14 +5,13 @@ import AnnouncementBar from './AnnouncementBar';
 
 const links = [
   { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About Us' },
   { to: '/events', label: 'Events' },
   { to: '/reports', label: 'Reports' },
   { to: '/magazine', label: 'Magazine' },
   { to: '/team', label: 'Our Team' },
   { to: '/alumni', label: 'Alumni' },
-  { to: '/help', label: 'Help' },
-  { to: '/certificates', label: 'Certificates', cta: true },
+  { to: '/certificates', label: 'Certificates' },
+  { to: '/event-portal', label: 'Event Registration Portal', cta: true },
 ];
 
 export default function Nav() {
@@ -48,13 +47,13 @@ export default function Nav() {
       <nav id="nav" className={scrolled ? 'scrolled' : ''} aria-label="Main navigation">
         <NavLink to="/" className="nav-brand" onClick={closeMenu}>
           <span className="nav-brand-logos">
-            <span className="nav-logo"><img src={asset('/assets/images/csi-logo.png')} alt="CSI" className="nav-logo-img" /></span>
-            <span className="nav-divider" />
             <span className="nav-logo nav-logo-griet"><img src={asset('/assets/images/griet-logo.png')} alt="GRIET" className="nav-logo-img" /></span>
+            <span className="nav-divider" />
+            <span className="nav-logo"><img src={asset('/assets/images/csi-logo.png')} alt="CSI" className="nav-logo-img" /></span>
           </span>
           <span className="nav-brand-text">
             <span className="nav-brand-name">Computer Society of India</span>
-            <span className="nav-brand-sub">Gokaraju Rangaraju Institute of Engineering and Technology</span>
+            <span className="nav-brand-sub">GRIET Deemed to be University</span>
           </span>
         </NavLink>
 
