@@ -20,7 +20,7 @@ export const CYBER_PASS_OPTIONS = [
 ];
 
 export const PAYMENT_REDIRECT_NOTICE =
-  'You will be redirected to the college payment link. Please complete payment there, then copy the Reference / Transaction Number, come back to this site, enter the reference number here, and submit.';
+  'You will be redirected to the college payment portal. Complete your payment there and copy the Reference / Transaction Number.';
 
 export const EDGE_FUNCTION_URL =
   import.meta.env.VITE_CYBER_REGISTER_URL ||
@@ -43,6 +43,15 @@ export function emptyParticipant() {
   return { name: '', rollNumber: '', year: '', email: '', phone: '' };
 }
 
+export const FIELD_LIMITS = {
+  name: { min: 2, max: 60 },
+  rollNumber: { min: 6, max: 18 },
+  email: { min: 5, max: 100 },
+  phone: { min: 10, max: 10 },
+  paymentReference: { min: 6, max: 64 },
+  registrationCode: { min: 12, max: 20 },
+};
+
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PHONE_RE = /^[6-9][0-9]{9}$/;
 export const ROLL_RE = /^[A-Za-z0-9]{6,18}$/;
@@ -56,15 +65,16 @@ export function validateParticipant(p) {
   const email = String(p?.email || '').trim().toLowerCase();
   const phone = String(p?.phone || '').replace(/\D/g, '').slice(-10);
 
-  if (name.length < 2) errors.name = 'Enter your full name as it should appear on the certificate.';
-  else if (name.length > 120) errors.name = 'Name must be under 120 characters.';
+  if (name.length < FIELD_LIMITS.name.min) errors.name = 'Enter your full name as it should appear on the certificate.';
+  else if (name.length > FIELD_LIMITS.name.max) errors.name = `Name must be ${FIELD_LIMITS.name.max} characters or fewer.`;
 
   if (!rollNumber) errors.rollNumber = 'Roll number is required.';
-  else if (!ROLL_RE.test(rollNumber)) errors.rollNumber = 'Use 6–18 letters/numbers with no spaces.';
+  else if (!ROLL_RE.test(rollNumber)) errors.rollNumber = `Use ${FIELD_LIMITS.rollNumber.min}–${FIELD_LIMITS.rollNumber.max} letters/numbers with no spaces.`;
 
   if (!['1', '2', '3', '4'].includes(year)) errors.year = 'Select your current year (1–4).';
 
   if (!email) errors.email = 'Email address is required.';
+  else if (email.length > FIELD_LIMITS.email.max) errors.email = `Email must be ${FIELD_LIMITS.email.max} characters or fewer.`;
   else if (!EMAIL_RE.test(email)) errors.email = 'Enter a valid email address.';
 
   if (!phone) errors.phone = 'Mobile number is required.';
@@ -75,11 +85,11 @@ export function validateParticipant(p) {
 
 export function sanitizeParticipantForApi(p) {
   return {
-    name: String(p?.name || '').replace(/\s+/g, ' ').trim(),
-    rollNumber: String(p?.rollNumber || '').replace(/\s+/g, '').toUpperCase(),
+    name: String(p?.name || '').replace(/\s+/g, ' ').trim().slice(0, FIELD_LIMITS.name.max),
+    rollNumber: String(p?.rollNumber || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, FIELD_LIMITS.rollNumber.max),
     year: Number(p?.year) || 0,
-    email: String(p?.email || '').trim().toLowerCase(),
-    phone: String(p?.phone || '').replace(/\D/g, '').slice(-10),
+    email: String(p?.email || '').trim().toLowerCase().slice(0, FIELD_LIMITS.email.max),
+    phone: String(p?.phone || '').replace(/\D/g, '').slice(-FIELD_LIMITS.phone.max),
   };
 }
 

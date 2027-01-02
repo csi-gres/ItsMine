@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const quick = [
-  { icon: 'fa-shield-halved', title: 'Event Registration Portal', text: 'Cyber Security workshop details & bulk passes.', to: '/event-portal' },
+  { icon: 'fa-shield-halved', title: 'CyberXplore Portal', text: 'Cyber Security workshop details & bulk passes.', to: '/cyber-security' },
   { icon: 'fa-award', title: 'Get a certificate', text: 'Pick your event and download your PDF.', to: '/certificates' },
   { icon: 'fa-calendar-days', title: 'Browse events', text: 'Upcoming and past CSI GRIET events.', to: '/events' },
   { icon: 'fa-file-lines', title: 'Event reports', text: 'Read summaries of what we have run.', to: '/reports' },
@@ -16,8 +16,8 @@ const certSteps = [
 ];
 
 const faqs = [
-  ['How does the Day 3 Mini Cyber Competition work?', 'Every participant competes individually (solo) in the Day 3 Mini Cyber Competition — even if registered using the bulk 3-pass discount pack. Top performers win prizes worth ₹3,000.'],
-  ['What are the registration fees for the Cyber Security Workshop?', 'A single pass is ₹250 per person. A bulk 3-pass pack is ₹600 (save ₹150 — ₹200 per person).'],
+  ['How do the Day 3 CTF Challenges work?', 'Day 3 runs in challenge-based learning — Mode: Solo — even if registered using the bulk 3-pass discount pack. Top performers win prizes worth ₹3,000.'],
+  ['What are the registration fees for CyberXplore?', 'A single pass is ₹250 per person. A bulk 3-pass pack is ₹600 (save ₹150 — ₹200 per person).'],
   ['The Home page looks empty or outdated', 'Refresh the page once to request the latest data. If a section stays empty, the service may be temporarily unavailable — try again in a few minutes.'],
   ['My certificate PDF won\u2019t download', 'Certificate generation needs a working internet connection and a browser that can save PDFs. Try again after a few seconds, or use your browser\u2019s print dialog and choose Save as PDF.'],
   ['I can\u2019t find my name in the certificate search', 'Check that you selected the right academic year and event. Names are matched against the official participant list, so try typing only part of your name.'],
@@ -64,6 +64,7 @@ export default function Help() {
             <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
             <input
               type="search"
+              maxLength={80}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search help — e.g. “PDF”, “fees”, “competition”"

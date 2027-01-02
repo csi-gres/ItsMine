@@ -178,7 +178,7 @@ export default function Reports() {
           )}
           <label className="rp-search">
             <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-            <input type="search" placeholder="Search reports" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search reports" />
+            <input type="search" maxLength={80} placeholder="Search reports" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search reports" />
           </label>
         </div>
 

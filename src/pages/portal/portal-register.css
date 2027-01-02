@@ -163,6 +163,26 @@
   grid-column: 1 / -1;
 }
 
+.reg-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reg-char-count {
+  color: #737373;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.reg-char-count.is-max {
+  color: #fca5a5;
+}
+
 .reg-field label,
 .reg-field-label {
   color: #e5e5e5;
@@ -304,6 +324,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .reg-check-row {
@@ -374,8 +395,29 @@
 }
 
 .reg-pay-note--white {
-  color: #ffffff;
+  color: #e5e5e5;
   font-weight: 500;
+}
+
+.reg-blink-only {
+  color: #ffffff;
+  font-weight: 800;
+  animation: regTextBlinkOnly 1.15s ease-in-out infinite;
+}
+
+.reg-modal-blink-line {
+  margin: -4px 0 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+  font-size: 0.94rem;
+}
+
+@keyframes regTextBlinkOnly {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
 }
 
 .reg-pay-note--red {
@@ -428,9 +470,67 @@
   color: #000000;
 }
 
-.reg-captcha-slot {
+.reg-captcha-slot-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 65px;
-  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reg-captcha-slot {
+  width: 100%;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reg-captcha-slot > div,
+.reg-captcha-slot iframe {
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  display: block !important;
+}
+
+.reg-captcha-skeleton {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 65px;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.reg-sk-body {
+  display: grid;
+  gap: 16px;
+}
+
+.reg-sk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .reg-captcha-wrap {
+    padding: 14px 12px;
+  }
+  .reg-captcha-slot {
+    justify-content: center;
+  }
+  .reg-captcha-skeleton {
+    max-width: 100%;
+  }
+  .reg-sk-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .reg-captcha-status {
@@ -805,23 +905,25 @@
 
 .status-code-big {
   display: block;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-size: clamp(1.2rem, 5.5vw, 1.9rem);
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #ffffff;
+  overflow-wrap: anywhere;
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 15px;
+  padding: 8px 14px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .status-badge--verified {
@@ -910,6 +1012,50 @@
   color: #a3a3a3;
   font-size: 0.8rem;
   margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* -------------------- Data Privacy & Refund Policies Page -------------------- */
+.portal-policy-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.portal-policy-card {
+  scroll-margin-top: 100px;
+}
+
+.portal-policy-list {
+  display: grid;
+  gap: 18px;
+}
+
+.portal-policy-list h3 {
+  margin: 0 0 6px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.portal-policy-list p {
+  margin: 0;
+  color: #b5b5b5;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.reg-submit-policy-note {
+  margin: -6px 0 0;
+  color: #8a8a8a;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.reg-submit-policy-note a {
+  color: #d4d4d4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 640px) {
@@ -946,6 +1092,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reg-blink-only,
   .reg-pay-box--blink,
   .reg-pay-note--red,
   .reg-modal-lead--red,
@@ -957,7 +1104,6 @@
   .portal-nav,
   .portal-footer,
   .portal-cyber-bg,
-  .portal-cyber-canvas,
   .reg-header,
   .reg-nav-actions {
     display: none !important;

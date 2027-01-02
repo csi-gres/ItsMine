@@ -250,6 +250,7 @@ export default function Certificates() {
                   className="cp-input"
                   id="certName"
                   type="text"
+                  maxLength={80}
                   placeholder={eventId ? 'Start typing your name…' : 'Choose an event first'}
                   disabled={!eventId}
                   autoComplete="off"
@@ -301,6 +302,7 @@ export default function Certificates() {
                   className="cp-input"
                   id="verifyCertId"
                   type="text"
+                  maxLength={220}
                   placeholder="Enter Certificate ID or verification link"
                   autoComplete="off"
                   value={verifyInput}

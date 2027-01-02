@@ -115,7 +115,7 @@ export default function Footer() {
           <div className="footer-col-heading">Explore</div>
           <nav className="footer-nav-list" aria-label="Site links">
             <Link className="footer-nav-item" to="/" state={{ scrollTo: 'about' }}>About Us</Link>
-            <Link className="footer-nav-item" to="/event-portal">Event Registration Portal</Link>
+            <Link className="footer-nav-item" to="/cyber-security">CyberXplore Portal</Link>
             <Link className="footer-nav-item" to="/magazine">CSI E-Magazine</Link>
             <Link className="footer-nav-item" to="/team">Team</Link>
             <Link className="footer-nav-item" to="/alumni">Alumni</Link>

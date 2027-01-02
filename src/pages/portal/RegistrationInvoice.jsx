@@ -151,7 +151,7 @@ export const InvoiceSheet = forwardRef(function InvoiceSheet({ receipt }, ref) {
           </div>
           <div className="inv-brand-copy">
             <strong>Computer Society of India</strong>
-            <span>GRIET Deemed to be University</span>
+            <span>Gokaraju Rangaraju Institute of Engineering and Technology</span>
             <small>Bachupally, Hyderabad - 500090 | csigriet2023@gmail.com</small>
           </div>
         </div>
@@ -174,11 +174,7 @@ export const InvoiceSheet = forwardRef(function InvoiceSheet({ receipt }, ref) {
         <section className="inv-strip" aria-label="Event summary">
           <div className="inv-strip-cell">
             <span className="inv-strip-label">Event</span>
-            <span className="inv-strip-val">Cyber Security Workshop</span>
-          </div>
-          <div className="inv-strip-cell">
-            <span className="inv-strip-label">Tracks</span>
-            <span className="inv-strip-val">OWASP | Pentesting | Kali</span>
+            <span className="inv-strip-val">CyberXplore</span>
           </div>
           <div className="inv-strip-cell">
             <span className="inv-strip-label">Dates</span>
@@ -256,8 +252,8 @@ export const InvoiceSheet = forwardRef(function InvoiceSheet({ receipt }, ref) {
               <tr>
                 <td className="nowrap">01</td>
                 <td>
-                  <strong>Cyber Security Workshop Pass (Jan 20, 21 &amp; 22)</strong>
-                  <small>Days 1-2: Concepts + Hands-On Labs | Day 3: Solo Mini Competition</small>
+                  <strong>CyberXplore Workshop Pass (Jan 20, 21 &amp; 22)</strong>
+                  <small>Real-World Explanative &amp; Hands-On Learning | Day 3: CTF Challenges (Mode: Solo)</small>
                 </td>
                 <td className="num nowrap">{passCount}</td>
                 <td className="num nowrap">250.00</td>
@@ -336,7 +332,7 @@ export const InvoiceSheet = forwardRef(function InvoiceSheet({ receipt }, ref) {
           <h4>Important Event &amp; Verification Notes</h4>
           <ul>
             <li>This document serves as your official <strong>invoice and registration acknowledgement</strong>. Track verification status anytime at the Registration Status page using code <strong>{registrationCode}</strong>.</li>
-            <li><strong>Days 1 &amp; 2 (Jan 20 &amp; 21)</strong>: OWASP, Pentesting &amp; Kali Linux concepts with hands-on labs. <strong>Day 3 (Jan 22)</strong>: Strictly <strong>solo Mini Cyber Competition</strong> with prizes worth ₹3,000 for top performers.</li>
+            <li><strong>Days 1 &amp; 2 (Jan 20 &amp; 21)</strong>: Real-world explanative &amp; hands-on learning sessions (lineup revealed soon). <strong>Day 3 (Jan 22)</strong>: Challenge-based <strong>CTF Challenges (Mode: Solo)</strong> with prizes worth ₹3,000 for top performers.</li>
             <li>Bring your personal laptop (with charger) and a valid college ID card for campus entry. Names listed above will be printed on official QR-verified certificates.</li>
           </ul>
         </section>
@@ -357,7 +353,7 @@ export const InvoiceSheet = forwardRef(function InvoiceSheet({ receipt }, ref) {
       </footer>
 
       <div className="inv-bottom-bar">
-        <span>Computer Society of India | GRIET Deemed to be University</span>
+        <span>Computer Society of India | Gokaraju Rangaraju Institute of Engineering and Technology</span>
         <span>Official Acknowledgement | {registrationCode}</span>
       </div>
     </div>
@@ -451,12 +447,12 @@ export default function RegistrationInvoice({ receipt }) {
           ) : (
             <>
               <i className="fa-solid fa-file-arrow-down" aria-hidden="true" />
-              Download Acknowledgement
+              Download Ack Sheet
             </>
           )}
         </button>
         <Link
-          to={`/event-portal/status?code=${encodeURIComponent(receipt?.registrationCode || '')}`}
+          to={`/cyber-security/status?code=${encodeURIComponent(receipt?.registrationCode || '')}`}
           className="portal-pill-outline portal-glass"
         >
           <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
@@ -472,7 +468,7 @@ export default function RegistrationInvoice({ receipt }) {
       )}
 
       <div className="inv-preview-frame" ref={frameRef}>
-        <span className="inv-preview-caption">A4 Portrait Preview</span>
+        <span className="inv-preview-caption">Ack Sheet Preview</span>
         <div
           className="inv-preview-sizer"
           style={{ width: Math.round(A4_P_W * scale), height: Math.round(A4_P_H * scale) }}

@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -16,17 +16,29 @@ import PortalLayout from './pages/portal/PortalLayout';
 import PortalHome from './pages/portal/PortalHome';
 import PortalRegister from './pages/portal/PortalRegister';
 import PortalStatus from './pages/portal/PortalStatus';
+import PortalPolicies from './pages/portal/PortalPolicies';
+import { RouteMeta } from './lib/seo';
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <RouteMeta />
+      <Routes>
       {/* Standalone Event Registration Portal — completely separate site shell */}
-      <Route path="/event-portal" element={<PortalLayout />}>
+      <Route path="/cyber-security" element={<PortalLayout />}>
         <Route index element={<PortalHome />} />
-        <Route path="register" element={<PortalRegister />} />
+        <Route path="student/register" element={<PortalRegister />} />
+        <Route path="register" element={<Navigate to="/cyber-security/student/register" replace />} />
         <Route path="status" element={<PortalStatus />} />
+        <Route path="policies" element={<PortalPolicies />} />
         <Route path="*" element={<PortalHome />} />
       </Route>
+
+      {/* Legacy route redirects */}
+      <Route path="/event-portal" element={<Navigate to="/cyber-security" replace />} />
+      <Route path="/event-portal/register" element={<Navigate to="/cyber-security/student/register" replace />} />
+      <Route path="/event-portal/status" element={<Navigate to="/cyber-security/status" replace />} />
+      <Route path="/cybersecurity" element={<Navigate to="/cyber-security" replace />} />
 
       {/* Main CSI GRIET Chapter Site */}
       <Route element={<Layout />}>
@@ -45,6 +57,7 @@ export default function App() {
         <Route path="/help" element={<Help />} />
         <Route path="*" element={<div className="container empty-state"><h3>Page not found</h3></div>} />
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { lookupRegistrationStatus } from '../../lib/cyberRegistration';
+import { FIELD_LIMITS, lookupRegistrationStatus } from '../../lib/cyberRegistration';
 import './portal-register.css';
 
 const STATUS_META = {
@@ -8,7 +8,7 @@ const STATUS_META = {
     label: 'Verified',
     icon: 'fa-circle-check',
     className: 'status-badge--verified',
-    desc: 'Your payment reference has been verified. Your seat for the Cyber Security Workshop (Jan 20, 21 & 22) is confirmed.',
+    desc: 'Your payment reference has been verified. Your seat for CyberXplore (Jan 20, 21 & 22) is confirmed.',
   },
   pending_verification: {
     label: 'Pending Verification',
@@ -95,9 +95,9 @@ export default function PortalStatus() {
     <section className="portal-register-section">
       <div className="portal-container" style={{ maxWidth: 840 }}>
         <div className="reg-header">
-          <Link to="/event-portal" className="portal-nav-link portal-nav-back" style={{ paddingLeft: 0, marginBottom: 14 }}>
+          <Link to="/cyber-security" className="portal-nav-link portal-nav-back" style={{ paddingLeft: 0, marginBottom: 14 }}>
             <i className="fa-solid fa-arrow-left" aria-hidden="true" />
-            Back to Event Overview
+            Back to CyberXplore Overview
           </Link>
           <span className="portal-kicker" style={{ display: 'block' }}>Status Verification</span>
           <h1 className="portal-section-title" style={{ fontSize: 'clamp(2rem, 4.6vw, 3.3rem)' }}>
@@ -111,15 +111,25 @@ export default function PortalStatus() {
         <div className="portal-register-card">
           <form onSubmit={handleSubmit} className="status-form" noValidate>
             <div className="reg-field" style={{ flex: 1 }}>
-              <label htmlFor="status-code-input">Registration Code</label>
+              <div className="reg-label-row">
+                <label htmlFor="status-code-input">Registration Code</label>
+                <span
+                  className={`reg-char-count${code.length >= FIELD_LIMITS.registrationCode.max ? ' is-max' : ''}`}
+                  aria-live="polite"
+                >
+                  {code.length}/{FIELD_LIMITS.registrationCode.max}
+                </span>
+              </div>
               <input
                 id="status-code-input"
                 type="text"
+                minLength={FIELD_LIMITS.registrationCode.min}
+                maxLength={FIELD_LIMITS.registrationCode.max}
                 placeholder="CSI-CYB-XXXXXX"
                 autoCapitalize="characters"
                 value={code}
                 onChange={(e) => {
-                  setCode(e.target.value.toUpperCase().replace(/\s+/g, ''));
+                  setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, FIELD_LIMITS.registrationCode.max));
                   if (error) setError('');
                 }}
               />
@@ -143,6 +153,24 @@ export default function PortalStatus() {
             <div className="reg-error-banner" role="alert">
               <i className="fa-solid fa-circle-exclamation" aria-hidden="true" />
               <span>{error}</span>
+            </div>
+          )}
+
+          {loading && (
+            <div className="status-result-card" aria-busy="true" aria-label="Checking registration status">
+              <div className="status-result-top">
+                <div style={{ flex: 1 }}>
+                  <div className="p-sk" style={{ height: 11, width: '28%', borderRadius: 4, marginBottom: 8 }} />
+                  <div className="p-sk" style={{ height: 28, width: '54%', borderRadius: 6 }} />
+                </div>
+                <div className="p-sk" style={{ height: 34, width: 150, borderRadius: 999 }} />
+              </div>
+              <div className="p-sk" style={{ height: 14, width: '92%', borderRadius: 4 }} />
+              <div className="p-sk" style={{ height: 14, width: '74%', borderRadius: 4 }} />
+              <div className="reg-sk-grid">
+                <div className="p-sk" style={{ height: 56, borderRadius: 10 }} />
+                <div className="p-sk" style={{ height: 56, borderRadius: 10 }} />
+              </div>
             </div>
           )}
 
@@ -203,11 +231,12 @@ export default function PortalStatus() {
 
           <div className="status-support-row">
             <div>
-              <strong>Contact Support Team</strong>
-              <span>Umesh Chandran Yenugula · +91 99125 76361 · csigriet2023@gmail.com</span>
+              <strong>Contact Committee</strong>
+              <span>Sai Hansika Rapuru (President) · +91 90590 19959</span>
+              <span>Umesh Chandran Yenugula (Vice President) · +91 99125 76361</span>
             </div>
             <a href="tel:+919912576361" className="portal-pill-outline portal-glass">
-              <i className="fa-solid fa-phone" aria-hidden="true" /> Call Support
+              <i className="fa-solid fa-phone" aria-hidden="true" /> Call Committee
             </a>
           </div>
         </div>

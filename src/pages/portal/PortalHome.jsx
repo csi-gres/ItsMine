@@ -8,42 +8,46 @@ const EVENT_DAYS = [
   {
     day: 'Day 01',
     date: 'Jan 20',
-    mode: 'Concepts + Hands-On',
-    title: 'Kali Linux & Foundations',
-    summary: 'Core cybersecurity concepts paired directly with guided hands-on terminal labs using Kali Linux.',
-    topics: [
-      'Cybersecurity fundamentals & ethical scope',
-      'Kali Linux setup & essential CLI tooling',
-      'Reconnaissance & OSINT concepts + lab practice',
-      'Network scanning & enumeration with Nmap',
-    ],
+    locked: true,
+    lockTitle: 'Topics Locked · Reveal Soon',
+    lockMessage: 'We are cooking something that will make this workshop unforgettable. Surprises take some time.',
   },
   {
     day: 'Day 02',
     date: 'Jan 21',
-    mode: 'Concepts + Hands-On',
-    title: 'OWASP Top 10 & Pentesting',
-    summary: 'Dive into web security concepts and immediately practice exploitation and defense on live lab targets.',
-    topics: [
-      'OWASP Top 10 vulnerabilities & threat models',
-      'Burp Suite interception & request testing',
-      'SQL Injection, XSS, IDOR & CSRF hands-on labs',
-      'Penetration testing workflow & secure fixes',
-    ],
+    locked: true,
+    lockTitle: 'Lab Lineup Under Wraps',
+    lockMessage: 'Real-world explanative sessions built to keep you sharp. Stay tuned — the reveal is coming soon.',
   },
   {
     day: 'Day 03',
     date: 'Jan 22',
-    mode: 'Mini Cyber Competition · Solo Only',
-    title: 'Mini Cyber Competition',
-    summary: 'Every participant competes individually (solo) — even if booked via a bulk pass pack. Top solo performers win prizes worth ₹3,000.',
+    mode: 'CTF Challenges · Mode: Solo',
+    locked: false,
+    title: 'CTF Challenges',
+    summary: 'Challenge-based learning built around real-world scenarios. Every participant competes individually (Mode: Solo) — top performers win prizes worth ₹3,000.',
     topics: [
-      'Strictly solo participation for every attendee',
-      'Bulk packs are for ticket discounts only — no teams',
+      'Challenge-based learning — Mode: Solo',
+      'Real-world explanative & hands-on learning',
       'Prizes worth ₹3,000 for top performers',
       'Awards & QR-verified certificate distribution',
     ],
   },
+];
+
+const MARQUEE_TOP = [
+  'CYBERXPLORE',
+  'JAN 20, 21 & 22',
+  'CTF CHALLENGES',
+  'CHALLENGE-BASED LEARNING',
+  'MODE: SOLO',
+];
+
+const MARQUEE_BOTTOM = [
+  'REAL-WORLD EXPLANATIVE LEARNING',
+  'HANDS-ON LEARNING',
+  'PRIZES WORTH ₹3,000',
+  'CSI GRIET',
 ];
 
 const FEE_TIERS = [
@@ -54,12 +58,12 @@ const FEE_TIERS = [
     unit: 'total',
     calc: '1 × ₹250 per person',
     perks: [
-      'Days 1 & 2: Concepts + hands-on labs',
-      'Day 3: Solo Mini Cyber Competition entry',
+      'Days 1 & 2: Real-world explanative & hands-on learning',
+      'Day 3: CTF Challenges (Mode: Solo)',
       'Eligible for prizes worth ₹3,000',
       'Verified CSI GRIET participation certificate',
     ],
-    cta: 'Register Single Pass',
+    cta: 'Register Now',
     featured: false,
   },
   {
@@ -70,11 +74,11 @@ const FEE_TIERS = [
     calc: 'Bulk ticket discount · Save ₹150 (₹200/person)',
     perks: [
       '3 individual workshop passes (Days 1 & 2)',
-      'Discount is for bulk booking only — solo competition',
+      'Discount is for bulk booking only — Mode: Solo CTF',
       'Eligible for prizes worth ₹3,000',
       'Individual verified certificates for all 3',
     ],
-    cta: 'Register 3 Passes',
+    cta: 'Register Now',
     featured: true,
     badge: 'Bulk Discount',
   },
@@ -88,6 +92,7 @@ export default function PortalHome() {
     return cached ? cached.slice(0, 6) : [];
   });
   const [loadingEvents, setLoadingEvents] = useState(prevEvents.length === 0);
+  const [heroImgLoaded, setHeroImgLoaded] = useState(false);
 
   useEffect(() => {
     const target = location.state?.scrollTo;
@@ -158,26 +163,22 @@ export default function PortalHome() {
   return (
     <div ref={rootRef}>
       {/* 1. Spacious Hero — natural feathered mask blending seamlessly into #000 */}
-      <section className="portal-hero" aria-label="Cyber Security workshop hero">
+      <section className="portal-hero" aria-label="CyberXplore hero">
         <div className="portal-hero-media" aria-hidden="true">
           <img
             src={asset('/assets/images/cyber-hero.jpg')}
             alt=""
-            className="portal-hero-image"
+            className={`portal-hero-image${heroImgLoaded ? ' is-loaded' : ''}`}
+            onLoad={() => setHeroImgLoaded(true)}
           />
         </div>
 
         <div className="portal-container portal-hero-inner">
           <div className="portal-hero-copy">
             <h1 className="portal-hero-title">
-              <span className="portal-line-clip"><span className="portal-line-rise">Cyber</span></span>
-              <span className="portal-line-clip"><span className="portal-line-rise portal-line-rise--2">Security</span></span>
+              <span className="portal-line-clip"><span className="portal-line-rise">CyberXplore</span></span>
             </h1>
-            <p className="portal-hero-tracks">
-              OWASP | Pentesting
-              <br />
-              Kali Linux<span className="portal-cursor" aria-hidden="true">_</span>
-            </p>
+            <p className="portal-hero-quote">The Art of Breaking the Defense.</p>
 
             <div className="portal-hero-meta">
               <div className="portal-date-block">
@@ -186,7 +187,7 @@ export default function PortalHome() {
               </div>
 
               <div className="portal-hero-cta-row">
-                <Link to="/event-portal/register" className="portal-pill-cta">
+                <Link to="/cyber-security/student/register" className="portal-pill-cta portal-hero-reg-desktop">
                   Register Now
                 </Link>
                 <button
@@ -202,6 +203,40 @@ export default function PortalHome() {
         </div>
       </section>
 
+      {/* Crossed Diagonal Crime-Scene Marquee Tapes */}
+      <div className="portal-cross-marquees" aria-hidden="true">
+        <div className="portal-marquee-tape portal-marquee-tape--a">
+          <div className="portal-marquee-track portal-marquee-track--fwd">
+            {[...MARQUEE_TOP, ...MARQUEE_TOP, ...MARQUEE_TOP, ...MARQUEE_TOP].map((label, idx) => (
+              <span className="portal-marquee-item" key={`a-${idx}`}>
+                <span>{label}</span>
+                <span className="portal-marquee-sep">◆</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="portal-marquee-tape portal-marquee-tape--b">
+          <div className="portal-marquee-track portal-marquee-track--rev">
+            {[...MARQUEE_BOTTOM, ...MARQUEE_BOTTOM, ...MARQUEE_BOTTOM, ...MARQUEE_BOTTOM].map((label, idx) => (
+              <span className="portal-marquee-item" key={`b-${idx}`}>
+                <span>{label}</span>
+                <span className="portal-marquee-dot" />
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Editorial Quote Band */}
+      <section className="portal-quote-band" aria-label="CyberXplore quote">
+        <div className="portal-container" data-p-reveal>
+          <blockquote className="portal-quote-text">
+            &ldquo;Where Intelligence Breaks Barriers.&rdquo;
+          </blockquote>
+          <span className="portal-quote-cite">CyberXplore · CSI GRIET</span>
+        </div>
+      </section>
+
       {/* 2. Event Details Section */}
       <section id="details" className="portal-section" aria-labelledby="portal-details-title">
         <div className="portal-container">
@@ -210,13 +245,13 @@ export default function PortalHome() {
               <span className="portal-kicker">Event Details</span>
               <h2 id="portal-details-title" className="portal-section-title">Learn. Practice. Compete.</h2>
               <p className="portal-section-sub">
-                The first two days focus on core concepts and hands-on learning across OWASP, Pentesting,
-                and Kali Linux. Day three is a solo Mini Cyber Competition — every participant competes
-                individually for prizes worth ₹3,000.
+                Real-world explanative and hands-on learning across Days 1 &amp; 2 — full session topics
+                are currently locked and dropping soon. Day 3 features challenge-based CTF Challenges
+                (Mode: Solo) with prizes worth ₹3,000.
               </p>
             </div>
-            <Link to="/event-portal/register" className="portal-pill-outline portal-glass">
-              Reserve Your Spot <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+            <Link to="/cyber-security/student/register" className="portal-pill-outline portal-glass">
+              Register Now <i className="fa-solid fa-arrow-right" aria-hidden="true" />
             </Link>
           </div>
 
@@ -227,11 +262,11 @@ export default function PortalHome() {
             </div>
             <div className="portal-fact">
               <span>Format</span>
-              <strong>2 Days Learning · 1 Day Competition</strong>
+              <strong>Challenge-Based Learning</strong>
             </div>
             <div className="portal-fact">
-              <span>Competition Rule</span>
-              <strong>Solo Participation Only</strong>
+              <span>Mode</span>
+              <strong>Solo</strong>
             </div>
             <div className="portal-fact">
               <span>Prize Pool</span>
@@ -242,26 +277,59 @@ export default function PortalHome() {
           <div className="portal-tracks-grid">
             {EVENT_DAYS.map((item, index) => (
               <article
-                className="portal-day-card"
+                className={`portal-day-card${item.locked ? ' portal-day-card--locked' : ''}`}
                 key={item.day}
                 data-p-reveal
                 style={{ '--p-delay': `${index * 70}ms` }}
               >
                 <div className="portal-day-meta">
                   <span className="portal-day-tag">{item.day}</span>
-                  <span className="portal-day-date">{item.date}</span>
+                  <span className="portal-day-date">
+                    {item.locked && (
+                      <span className="portal-lock-pill">
+                        <i className="fa-solid fa-lock" aria-hidden="true" /> Locked
+                      </span>
+                    )}
+                    {item.date}
+                  </span>
                 </div>
-                <span className="portal-day-mode">{item.mode}</span>
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-                <ul className="portal-day-list">
-                  {item.topics.map((topic) => (
-                    <li key={topic}>
-                      <i className="fa-solid fa-terminal" aria-hidden="true" />
-                      <span>{topic}</span>
-                    </li>
-                  ))}
-                </ul>
+                {item.mode && <span className="portal-day-mode">{item.mode}</span>}
+
+                {item.locked ? (
+                  <div className="portal-locked-body">
+                    <div className="portal-locked-blur" aria-hidden="true">
+                      <span className="portal-blur-line portal-blur-line--title" />
+                      <span className="portal-blur-line portal-blur-line--sub" />
+                      <span className="portal-blur-line portal-blur-line--sub short" />
+                      <div className="portal-blur-list">
+                        <span className="portal-blur-item" />
+                        <span className="portal-blur-item" />
+                        <span className="portal-blur-item short" />
+                        <span className="portal-blur-item" />
+                      </div>
+                    </div>
+                    <div className="portal-locked-overlay">
+                      <span className="portal-locked-icon" aria-hidden="true">
+                        <i className="fa-solid fa-lock" />
+                      </span>
+                      <h3>{item.lockTitle}</h3>
+                      <p>{item.lockMessage}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                    <ul className="portal-day-list">
+                      {item.topics.map((topic) => (
+                        <li key={topic}>
+                          <i className="fa-solid fa-terminal" aria-hidden="true" />
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </article>
             ))}
           </div>
@@ -271,15 +339,15 @@ export default function PortalHome() {
               <h4>What You Need</h4>
               <ul>
                 <li><i className="fa-solid fa-check" aria-hidden="true" /><span>Personal laptop with charger (minimum 8 GB RAM recommended).</span></li>
-                <li><i className="fa-solid fa-check" aria-hidden="true" /><span>VirtualBox / VMware or Kali Linux ISO ready (setup help provided on Day 1).</span></li>
+                <li><i className="fa-solid fa-check" aria-hidden="true" /><span>Setup instructions and lab requirements will be shared before Day 1.</span></li>
                 <li><i className="fa-solid fa-check" aria-hidden="true" /><span>Valid college ID card for campus entry &amp; check-in.</span></li>
               </ul>
             </div>
             <div className="portal-info-box portal-glass" data-p-reveal style={{ '--p-delay': '70ms' }}>
               <h4>What&apos;s Included</h4>
               <ul>
-                <li><i className="fa-solid fa-check" aria-hidden="true" /><span>Days 1 &amp; 2 concepts + guided hands-on labs (OWASP, Pentesting &amp; Kali Linux).</span></li>
-                <li><i className="fa-solid fa-check" aria-hidden="true" /><span>Day 3 Solo Mini Cyber Competition — prizes worth ₹3,000 for top performers.</span></li>
+                <li><i className="fa-solid fa-check" aria-hidden="true" /><span>Real-world explanative &amp; hands-on learning (surprises revealed soon).</span></li>
+                <li><i className="fa-solid fa-check" aria-hidden="true" /><span>Day 3 CTF Challenges (Mode: Solo) — prizes worth ₹3,000 for top performers.</span></li>
                 <li><i className="fa-solid fa-check" aria-hidden="true" /><span>QR-verified official CSI GRIET participation certificate for every attendee.</span></li>
               </ul>
             </div>
@@ -296,7 +364,7 @@ export default function PortalHome() {
               <h2 id="portal-fees-title" className="portal-section-title">Save on bulk passes.</h2>
               <p className="portal-section-sub">
                 Choose a Single Pass (₹250) or a Bulk 3-Pass Pack (₹600) to save ₹150.
-                In the Day 3 Mini Cyber Competition, every participant competes solo.
+                Day 3 CTF Challenges run in challenge-based learning — Mode: Solo.
               </p>
             </div>
           </div>
@@ -325,7 +393,7 @@ export default function PortalHome() {
                   ))}
                 </ul>
                 <Link
-                  to={`/event-portal/register?team=${plan.passes}`}
+                  to={`/cyber-security/student/register?team=${plan.passes}`}
                   className="portal-pill-cta portal-fee-btn"
                 >
                   {plan.cta}
@@ -359,7 +427,23 @@ export default function PortalHome() {
             </Link>
           </div>
 
-          {!loadingEvents && prevEvents.length > 0 ? (
+          {loadingEvents ? (
+            <div className="portal-prev-grid" aria-busy="true" aria-label="Loading previous events">
+              {[1, 2, 3].map((slot) => (
+                <div className="portal-prev-card portal-prev-sk" key={slot}>
+                  <div className="p-sk portal-prev-sk-media" />
+                  <div className="portal-prev-body">
+                    <div className="p-sk" style={{ height: 11, width: '36%', borderRadius: 4 }} />
+                    <div className="p-sk" style={{ height: 18, width: '82%', borderRadius: 4, marginTop: 4 }} />
+                    <div className="p-sk" style={{ height: 14, width: '52%', borderRadius: 4 }} />
+                    <div className="portal-prev-foot" style={{ marginTop: 12 }}>
+                      <div className="p-sk" style={{ height: 12, width: '38%', borderRadius: 4 }} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : prevEvents.length > 0 ? (
             <div className="portal-prev-grid">
               {prevEvents.map((event, index) => {
                 const img = event.image_urls?.[0];
@@ -398,7 +482,7 @@ export default function PortalHome() {
                 <div className="portal-prev-placeholder" data-p-reveal style={{ '--p-delay': `${slot * 60}ms` }} key={slot}>
                   <i className="fa-regular fa-image" aria-hidden="true" />
                   <strong>Previous Event Slot {slot}</strong>
-                  <span>{loadingEvents ? 'Loading archived events...' : 'Reserved space to showcase past CSI GRIET event photos & recaps.'}</span>
+                  <span>Reserved space to showcase past CSI GRIET event photos &amp; recaps.</span>
                 </div>
               ))}
             </div>

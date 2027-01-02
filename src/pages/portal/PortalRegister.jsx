@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   CYBER_PASS_OPTIONS,
+  FIELD_LIMITS,
   PAYMENT_REDIRECT_NOTICE,
   REF_RE,
   createSessionId,
@@ -194,11 +195,16 @@ export default function PortalRegister() {
   };
 
   const handleParticipantChange = (index, field, value) => {
-    const cleaned = field === 'rollNumber'
-      ? value.toUpperCase().replace(/\s+/g, '')
-      : field === 'phone'
-        ? value.replace(/\D/g, '').slice(0, 10)
-        : value;
+    let cleaned = value;
+    if (field === 'name') {
+      cleaned = value.slice(0, FIELD_LIMITS.name.max);
+    } else if (field === 'rollNumber') {
+      cleaned = value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, FIELD_LIMITS.rollNumber.max);
+    } else if (field === 'email') {
+      cleaned = value.replace(/\s+/g, '').slice(0, FIELD_LIMITS.email.max);
+    } else if (field === 'phone') {
+      cleaned = value.replace(/\D/g, '').slice(0, FIELD_LIMITS.phone.max);
+    }
 
     setParticipants((prev) => {
       const next = [...prev];
@@ -370,7 +376,7 @@ export default function PortalRegister() {
 
     if (!captchaToken) {
       setCaptchaRefreshKey((k) => k + 1);
-      recordFailure('Please complete the human verification captcha first. If it expired while paying, complete the refreshed captcha below.');
+      recordFailure('Please complete verification first. If it expired while paying, complete the refreshed check below.');
       return;
     }
 
@@ -424,7 +430,7 @@ export default function PortalRegister() {
   const handleCopySupportInfo = () => {
     const first = participants[0] || {};
     const lines = [
-      'CSI GRIET Cyber Security Workshop — Support Request',
+      'CSI GRIET CyberXplore — Support Request',
       `Session: ${sessionId}`,
       `Pass Pack: ${selectedPass.label} (₹${selectedPass.fee})`,
       `Name: ${first.name || '-'}`,
@@ -452,16 +458,16 @@ export default function PortalRegister() {
     <section className="portal-register-section">
       <div className="portal-container">
         <div className="reg-header">
-          <Link to="/event-portal" className="portal-nav-link portal-nav-back" style={{ paddingLeft: 0, marginBottom: 14 }}>
+          <Link to="/cyber-security" className="portal-nav-link portal-nav-back" style={{ paddingLeft: 0, marginBottom: 14 }}>
             <i className="fa-solid fa-arrow-left" aria-hidden="true" />
-            Back to Event Overview
+            Back to CyberXplore Overview
           </Link>
           <span className="portal-kicker" style={{ display: 'block' }}>Registration · Jan 20, 21 &amp; 22</span>
           <h1 className="portal-section-title" style={{ fontSize: 'clamp(2.1rem, 4.8vw, 3.6rem)' }}>
-            Register for Cyber Security
+            Register for CyberXplore
           </h1>
           <p className="portal-section-sub">
-            OWASP | Pentesting | Kali Linux — Day 3 Mini Cyber Competition is strictly solo participation for every attendee.
+            The Art of Breaking the Defense — Real-world explanative &amp; hands-on learning, followed by Day 3 CTF Challenges (Mode: Solo).
           </p>
         </div>
 
@@ -511,6 +517,20 @@ export default function PortalRegister() {
 
         <div className={`portal-register-grid${currentStep === 'done' ? ' portal-register-grid--single' : ''}`}>
           <div className="portal-register-card">
+            {!hydrated ? (
+              <div className="reg-sk-body" aria-busy="true" aria-label="Loading registration form">
+                <div className="p-sk" style={{ height: 12, width: '32%', borderRadius: 4 }} />
+                <div className="p-sk" style={{ height: 30, width: '58%', borderRadius: 6 }} />
+                <div className="p-sk" style={{ height: 14, width: '88%', borderRadius: 4 }} />
+                <div className="reg-sk-grid">
+                  <div className="p-sk" style={{ height: 112, borderRadius: 14 }} />
+                  <div className="p-sk" style={{ height: 112, borderRadius: 14 }} />
+                </div>
+                <div className="p-sk" style={{ height: 64, borderRadius: 12 }} />
+                <div className="p-sk" style={{ height: 48, width: 210, borderRadius: 999 }} />
+              </div>
+            ) : (
+            <>
             {/* ---------- STEP 1: PASS SELECTION ---------- */}
             {currentStep === 'pass' && (
               <div className="reg-pane">
@@ -580,12 +600,22 @@ export default function PortalRegister() {
 
                 <div className="reg-form-grid">
                   <div className="reg-field reg-field--full">
-                    <label htmlFor={`p-${activeParticipantIndex}-name`}>
-                      Full Name <span>(Used on Certificate &amp; Official Records)</span>
-                    </label>
+                    <div className="reg-label-row">
+                      <label htmlFor={`p-${activeParticipantIndex}-name`}>
+                        Full Name <span>(Used on Certificate)</span>
+                      </label>
+                      <span
+                        className={`reg-char-count${(participants[activeParticipantIndex]?.name || '').length >= FIELD_LIMITS.name.max ? ' is-max' : ''}`}
+                        aria-live="polite"
+                      >
+                        {(participants[activeParticipantIndex]?.name || '').length}/{FIELD_LIMITS.name.max}
+                      </span>
+                    </div>
                     <input
                       id={`p-${activeParticipantIndex}-name`}
                       type="text"
+                      minLength={FIELD_LIMITS.name.min}
+                      maxLength={FIELD_LIMITS.name.max}
                       placeholder="e.g., Sai Kiran Reddy"
                       autoComplete="name"
                       value={participants[activeParticipantIndex]?.name || ''}
@@ -596,10 +626,20 @@ export default function PortalRegister() {
                   </div>
 
                   <div className="reg-field">
-                    <label htmlFor={`p-${activeParticipantIndex}-roll`}>Roll Number</label>
+                    <div className="reg-label-row">
+                      <label htmlFor={`p-${activeParticipantIndex}-roll`}>Roll Number</label>
+                      <span
+                        className={`reg-char-count${(participants[activeParticipantIndex]?.rollNumber || '').length >= FIELD_LIMITS.rollNumber.max ? ' is-max' : ''}`}
+                        aria-live="polite"
+                      >
+                        {(participants[activeParticipantIndex]?.rollNumber || '').length}/{FIELD_LIMITS.rollNumber.max}
+                      </span>
+                    </div>
                     <input
                       id={`p-${activeParticipantIndex}-roll`}
                       type="text"
+                      minLength={FIELD_LIMITS.rollNumber.min}
+                      maxLength={FIELD_LIMITS.rollNumber.max}
                       placeholder="e.g., 23241A0501"
                       autoCapitalize="characters"
                       value={participants[activeParticipantIndex]?.rollNumber || ''}
@@ -629,10 +669,20 @@ export default function PortalRegister() {
                   </div>
 
                   <div className="reg-field">
-                    <label htmlFor={`p-${activeParticipantIndex}-email`}>Email Address</label>
+                    <div className="reg-label-row">
+                      <label htmlFor={`p-${activeParticipantIndex}-email`}>Email Address</label>
+                      <span
+                        className={`reg-char-count${(participants[activeParticipantIndex]?.email || '').length >= FIELD_LIMITS.email.max ? ' is-max' : ''}`}
+                        aria-live="polite"
+                      >
+                        {(participants[activeParticipantIndex]?.email || '').length}/{FIELD_LIMITS.email.max}
+                      </span>
+                    </div>
                     <input
                       id={`p-${activeParticipantIndex}-email`}
                       type="email"
+                      minLength={FIELD_LIMITS.email.min}
+                      maxLength={FIELD_LIMITS.email.max}
                       placeholder="you@example.com"
                       autoComplete="email"
                       value={participants[activeParticipantIndex]?.email || ''}
@@ -643,11 +693,21 @@ export default function PortalRegister() {
                   </div>
 
                   <div className="reg-field">
-                    <label htmlFor={`p-${activeParticipantIndex}-phone`}>Phone Number</label>
+                    <div className="reg-label-row">
+                      <label htmlFor={`p-${activeParticipantIndex}-phone`}>Phone Number</label>
+                      <span
+                        className={`reg-char-count${(participants[activeParticipantIndex]?.phone || '').length >= FIELD_LIMITS.phone.max ? ' is-max' : ''}`}
+                        aria-live="polite"
+                      >
+                        {(participants[activeParticipantIndex]?.phone || '').length}/{FIELD_LIMITS.phone.max}
+                      </span>
+                    </div>
                     <input
                       id={`p-${activeParticipantIndex}-phone`}
                       type="tel"
                       inputMode="numeric"
+                      minLength={FIELD_LIMITS.phone.min}
+                      maxLength={FIELD_LIMITS.phone.max}
                       placeholder="10-digit mobile number"
                       autoComplete="tel"
                       value={participants[activeParticipantIndex]?.phone || ''}
@@ -729,7 +789,8 @@ export default function PortalRegister() {
                     }}
                   />
                   <span>
-                    I confirm all details above are accurate for certificates, and I understand the Day 3 Mini Cyber Competition is <strong>solo participation only</strong>.
+                    I confirm all details above are accurate for my certificate, understand that Day 3 CTF Challenges are <strong>Mode: Solo</strong> (challenge-based learning), and agree to the{' '}
+                    <a href="#/cyber-security/policies" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: '#ffffff' }}>Data Privacy &amp; Refund Policies</a>.
                   </span>
                 </label>
 
@@ -751,7 +812,7 @@ export default function PortalRegister() {
                   <span className="portal-kicker">Final Step · Payment &amp; Verification</span>
                   <h2 className="reg-pane-title">Pay ₹{selectedPass.fee} &amp; submit reference</h2>
                   <p className="reg-pane-sub">
-                    Complete payment on the official college portal, then paste your Reference / Transaction Number below and verify you are human.
+                    Complete payment on the official college portal, then paste your Reference / Transaction Number below and complete Verification.
                   </p>
                 </div>
 
@@ -767,23 +828,35 @@ export default function PortalRegister() {
                     </button>
                   </div>
                   <p className="reg-pay-note reg-pay-note--white">
-                    {PAYMENT_REDIRECT_NOTICE}
+                    {PAYMENT_REDIRECT_NOTICE}{' '}
+                    <strong className="reg-blink-only">After payment, return to this site and submit the form.</strong>
                   </p>
                 </div>
 
                 <div className="reg-field">
-                  <label htmlFor="payment-ref-input">Payment Reference / Transaction Number</label>
+                  <div className="reg-label-row">
+                    <label htmlFor="payment-ref-input">Payment Reference / Transaction Number</label>
+                    <span
+                      className={`reg-char-count${paymentReference.length >= FIELD_LIMITS.paymentReference.max ? ' is-max' : ''}`}
+                      aria-live="polite"
+                    >
+                      {paymentReference.length}/{FIELD_LIMITS.paymentReference.max}
+                    </span>
+                  </div>
                   <input
                     id="payment-ref-input"
                     type="text"
+                    minLength={FIELD_LIMITS.paymentReference.min}
+                    maxLength={FIELD_LIMITS.paymentReference.max}
                     placeholder="Paste Reference / Transaction ID after payment"
                     value={paymentReference}
                     onChange={(e) => {
-                      setPaymentReference(e.target.value);
+                      const cleaned = e.target.value.replace(/[^A-Za-z0-9/_-]/g, '').slice(0, FIELD_LIMITS.paymentReference.max);
+                      setPaymentReference(cleaned);
                       if (submitError) setSubmitError('');
                     }}
                   />
-                  <small className="reg-hint">Found on your MyClassBoard payment confirmation receipt (6–64 characters).</small>
+                  <small className="reg-hint">Found on your MyClassBoard payment confirmation receipt ({FIELD_LIMITS.paymentReference.min}–{FIELD_LIMITS.paymentReference.max} characters).</small>
                 </div>
 
                 <TurnstileWidget
@@ -816,6 +889,13 @@ export default function PortalRegister() {
                   </button>
                 </div>
 
+                <p className="reg-submit-policy-note">
+                  By submitting, you confirm your acceptance of the{' '}
+                  <a href="#/cyber-security/policies" target="_blank" rel="noopener noreferrer">Data Privacy Policy</a>
+                  {' '}and{' '}
+                  <a href="#/cyber-security/policies" target="_blank" rel="noopener noreferrer">Refund Policy</a>.
+                </p>
+
                 {failureCount > 0 && (
                   <button type="button" className="reg-support-inline" onClick={() => setSupportModalOpen(true)}>
                     Having trouble submitting? Contact Support Team
@@ -838,18 +918,20 @@ export default function PortalRegister() {
                     Registration Complete
                   </h2>
                   <p className="reg-pane-sub" style={{ textAlign: 'center', maxWidth: 560, margin: '8px auto 0' }}>
-                    Download your official A4 acknowledgement below. You can verify your payment verification status anytime using your Registration Code.
+                    Download your ack sheet below. You can verify your payment status anytime using your Registration Code.
                   </p>
                 </div>
 
                 <RegistrationInvoice receipt={receipt} />
 
                 <div className="reg-nav-actions" style={{ justifyContent: 'center' }}>
-                  <Link to="/event-portal" className="portal-pill-outline portal-glass">
-                    Back to Event Portal
+                  <Link to="/cyber-security" className="portal-pill-outline portal-glass">
+                    Back to CyberXplore
                   </Link>
                 </div>
               </div>
+            )}
+            </>
             )}
           </div>
 
@@ -859,7 +941,7 @@ export default function PortalRegister() {
               <span className="portal-kicker" style={{ marginBottom: 0 }}>Fee Summary</span>
               <div className="portal-summary-row">
                 <span>Event</span>
-                <strong>Cyber Security Workshop</strong>
+                <strong>CyberXplore</strong>
               </div>
               <div className="portal-summary-row">
                 <span>Dates</span>
@@ -870,8 +952,8 @@ export default function PortalRegister() {
                 <strong>{selectedPass.label} ({selectedPass.subtitle})</strong>
               </div>
               <div className="portal-summary-row">
-                <span>Competition Mode</span>
-                <strong>Solo Only</strong>
+                <span>Mode</span>
+                <strong>Solo (CTF Challenges)</strong>
               </div>
               <div className="portal-summary-row">
                 <span>Prize Pool</span>
@@ -900,11 +982,16 @@ export default function PortalRegister() {
               IMPORTANT PAYMENT INSTRUCTION
             </div>
             <h3 id="pay-alert-title">Before You Go to Payment</h3>
-            <p className="reg-modal-lead">{PAYMENT_REDIRECT_NOTICE}</p>
+            <p className="reg-modal-lead">
+              {PAYMENT_REDIRECT_NOTICE}
+            </p>
+            <p className="reg-modal-blink-line">
+              <strong className="reg-blink-only">After payment, return to this site and submit the form.</strong>
+            </p>
             <div className="reg-modal-steps">
               <span><strong>1.</strong> Complete ₹{selectedPass.fee} payment on the college portal</span>
               <span><strong>2.</strong> Copy the Reference / Transaction Number</span>
-              <span><strong>3.</strong> Return to this tab, paste it &amp; submit</span>
+              <span><strong>3.</strong> After payment, return to this site, paste it &amp; submit</span>
             </div>
             {paymentCountdown > 0 && (
               <div className="reg-countdown-wrap" aria-live="polite">

@@ -11,7 +11,7 @@ const links = [
   { to: '/team', label: 'Our Team' },
   { to: '/alumni', label: 'Alumni' },
   { to: '/certificates', label: 'Certificates' },
-  { to: '/event-portal', label: 'Event Registration Portal', cta: true },
+  { to: '/cyber-security', label: 'CyberXplore Portal', cta: true },
 ];
 
 export default function Nav() {
@@ -53,7 +53,7 @@ export default function Nav() {
           </span>
           <span className="nav-brand-text">
             <span className="nav-brand-name">Computer Society of India</span>
-            <span className="nav-brand-sub">GRIET Deemed to be University</span>
+            <span className="nav-brand-sub">Gokaraju Rangaraju Institute of Engineering and Technology</span>
           </span>
         </NavLink>
 

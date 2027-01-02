@@ -3,7 +3,7 @@ import { TURNSTILE_SITE_KEY } from '../../lib/cyberRegistration';
 
 const SCRIPT_ID = 'cf-turnstile-script';
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-const TOKEN_MAX_AGE_MS = 4 * 60 * 1000; // Refresh proactively before Cloudflare's 5-min expiry
+const TOKEN_MAX_AGE_MS = 4 * 60 * 1000;
 
 function loadTurnstileScript() {
   if (typeof window === 'undefined') return Promise.reject(new Error('No window'));
@@ -13,7 +13,7 @@ function loadTurnstileScript() {
     const existing = document.getElementById(SCRIPT_ID);
     if (existing) {
       existing.addEventListener('load', () => resolve(window.turnstile), { once: true });
-      existing.addEventListener('error', () => reject(new Error('Turnstile failed to load')), { once: true });
+      existing.addEventListener('error', () => reject(new Error('Verification script failed')), { once: true });
       return;
     }
 
@@ -24,14 +24,15 @@ function loadTurnstileScript() {
     script.defer = true;
     script.onload = () => {
       if (window.turnstile?.render) resolve(window.turnstile);
-      else reject(new Error('Turnstile API unavailable'));
+      else reject(new Error('Verification API unavailable'));
     };
-    script.onerror = () => reject(new Error('Turnstile failed to load'));
+    script.onerror = () => reject(new Error('Verification script failed'));
     document.head.appendChild(script);
   });
 }
 
 export default function TurnstileWidget({ onToken, refreshTrigger = 0, action = 'cyber_register_submit' }) {
+  const wrapRef = useRef(null);
   const containerRef = useRef(null);
   const widgetIdRef = useRef(null);
   const tokenIssuedAtRef = useRef(0);
@@ -48,7 +49,7 @@ export default function TurnstileWidget({ onToken, refreshTrigger = 0, action = 
         window.turnstile.reset(widgetIdRef.current);
       } catch {
         setStatus('error');
-        setStatusMsg('Could not refresh captcha. Reload the page to try again.');
+        setStatusMsg('Could not refresh verification. Reload the page to try again.');
       }
     }
   }, [onToken]);
@@ -63,17 +64,21 @@ export default function TurnstileWidget({ onToken, refreshTrigger = 0, action = 
         setStatus('ready');
         setStatusMsg('');
 
+        // Measure the always-visible wrapper (never a hidden element) to pick the right widget size
+        const measuredW = wrapRef.current?.clientWidth || window.innerWidth;
+        const sizeMode = measuredW < 332 ? 'compact' : 'flexible';
+
         widgetIdRef.current = turnstile.render(containerRef.current, {
           sitekey: TURNSTILE_SITE_KEY,
           action,
           theme: 'dark',
-          size: 'normal',
+          size: sizeMode,
           'refresh-expired': 'auto',
           callback: (token) => {
             if (!active) return;
             tokenIssuedAtRef.current = Date.now();
             setStatus('verified');
-            setStatusMsg('Human verification complete.');
+            setStatusMsg('Verified.');
             onToken(token);
           },
           'expired-callback': () => {
@@ -81,22 +86,22 @@ export default function TurnstileWidget({ onToken, refreshTrigger = 0, action = 
             tokenIssuedAtRef.current = 0;
             onToken('');
             setStatus('expired');
-            setStatusMsg('Captcha expired — refreshing automatically.');
-            handleReset('Captcha expired — refreshing automatically.');
+            setStatusMsg('Verification expired — refreshing automatically.');
+            handleReset('Verification expired — refreshing automatically.');
           },
           'error-callback': () => {
             if (!active) return;
             tokenIssuedAtRef.current = 0;
             onToken('');
             setStatus('error');
-            setStatusMsg('Verification check could not complete. Click Refresh Captcha below.');
+            setStatusMsg('Verification check could not complete. Click Refresh below.');
           },
         });
       })
       .catch(() => {
         if (!active) return;
         setStatus('error');
-        setStatusMsg('Could not load Cloudflare Turnstile. Check your internet or ad-blocker.');
+        setStatusMsg('Could not load verification widget. Check your internet connection or ad-blocker.');
       });
 
     return () => {
@@ -112,19 +117,17 @@ export default function TurnstileWidget({ onToken, refreshTrigger = 0, action = 
     };
   }, [action, handleReset, onToken]);
 
-  // Parent-triggered refresh (e.g. after failed submit or captcha expiry from server)
   useEffect(() => {
     if (refreshTrigger === 0 || !TURNSTILE_SITE_KEY) return;
-    handleReset('Refreshing security verification...');
+    handleReset('Refreshing verification...');
   }, [refreshTrigger, handleReset]);
 
-  // Auto-refresh token when returning from college payment portal if stale
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY) return undefined;
     const checkFreshness = () => {
       if (document.visibilityState !== 'visible') return;
       if (tokenIssuedAtRef.current > 0 && Date.now() - tokenIssuedAtRef.current > TOKEN_MAX_AGE_MS) {
-        handleReset('Refreshing captcha after returning from payment...');
+        handleReset('Refreshing verification...');
       }
     };
     const interval = window.setInterval(checkFreshness, 30_000);
@@ -142,8 +145,8 @@ export default function TurnstileWidget({ onToken, refreshTrigger = 0, action = 
       <div className="reg-captcha-box reg-captcha-box--warn" role="alert">
         <i className="fa-solid fa-shield-halved" aria-hidden="true" />
         <div>
-          <strong>Cloudflare Turnstile Key Not Set</strong>
-          <p>Add <code>VITE_TURNSTILE_SITE_KEY</code> to your <code>.env.local</code> file to enable human verification before submitting.</p>
+          <strong>Verification Key Not Set</strong>
+          <p>Add <code>VITE_TURNSTILE_SITE_KEY</code> to your <code>.env</code> file to enable verification.</p>
         </div>
       </div>
     );
@@ -152,13 +155,18 @@ export default function TurnstileWidget({ onToken, refreshTrigger = 0, action = 
   return (
     <div className="reg-captcha-wrap">
       <div className="reg-captcha-head">
-        <span>Human Verification (Cloudflare Turnstile)</span>
-        <button type="button" className="reg-captcha-refresh" onClick={() => handleReset('Captcha refreshed. Please verify again.')}>
+        <span>Verification</span>
+        <button type="button" className="reg-captcha-refresh" onClick={() => handleReset('Refreshing verification...')}>
           <i className="fa-solid fa-rotate-right" aria-hidden="true" />
-          Refresh Captcha
+          Refresh
         </button>
       </div>
-      <div className="reg-captcha-slot" ref={containerRef} />
+      <div className="reg-captcha-slot-wrap" ref={wrapRef}>
+        {status === 'loading' && (
+          <div className="p-sk reg-captcha-skeleton" aria-label="Loading verification" />
+        )}
+        <div className="reg-captcha-slot" ref={containerRef} />
+      </div>
       {statusMsg && (
         <p className={`reg-captcha-status reg-captcha-status--${status}`} role="status">
           {statusMsg}

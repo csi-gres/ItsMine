@@ -707,11 +707,11 @@
 
 /* ---------- Nav: keep the brand text and the links generously apart ---------- */
 @media (min-width: 1221px) {
-  #nav { gap: clamp(48px, 6vw, 108px); }
-  .nav-brand { flex: 0 0 auto; min-width: 0; }
+  #nav { gap: clamp(32px, 4.5vw, 84px); }
+  .nav-brand { flex: 0 1 auto; min-width: 0; }
   .nav-brand-name { white-space: nowrap; }
-  .nav-brand-sub { max-width: none; white-space: nowrap; }
-  .nav-links { flex: 0 0 auto; margin-left: auto; padding-left: 16px; }
+  .nav-brand-sub { max-width: 240px; white-space: normal; line-height: 1.25; }
+  .nav-links { flex: 0 0 auto; margin-left: auto; padding-left: 12px; }
 }
 
 /* ---------- Bottom-left floating Help button (main CSI site) ---------- */

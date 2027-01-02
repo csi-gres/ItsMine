@@ -59,6 +59,9 @@ function getCorsHeaders(origin: string | null, allowedOrigins: string[]) {
       'Access-Control-Max-Age': '86400',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer',
+      'X-Robots-Tag': 'noindex, nofollow',
       'Content-Type': 'application/json; charset=utf-8',
     },
   };
@@ -93,8 +96,8 @@ function sanitizeParticipant(raw: unknown, strict: boolean): { value?: Participa
   const phone = String(obj.phone ?? '').replace(/\D/g, '').slice(-10);
 
   if (strict) {
-    if (name.length < 2 || name.length > 120) {
-      return { error: 'Enter a valid full name (2–120 characters).' };
+    if (name.length < 2 || name.length > 60) {
+      return { error: 'Enter a valid full name (2–60 characters).' };
     }
     if (!ROLL_RE.test(rollNumber)) {
       return { error: 'Enter a valid alphanumeric roll number (6–18 characters).' };
@@ -102,8 +105,8 @@ function sanitizeParticipant(raw: unknown, strict: boolean): { value?: Participa
     if (![1, 2, 3, 4].includes(yearNum)) {
       return { error: 'Select a valid year (1, 2, 3, or 4).' };
     }
-    if (email.length > 160 || !EMAIL_RE.test(email)) {
-      return { error: 'Enter a valid email address.' };
+    if (email.length > 100 || !EMAIL_RE.test(email)) {
+      return { error: 'Enter a valid email address (max 100 characters).' };
     }
     if (!PHONE_RE.test(phone)) {
       return { error: 'Enter a valid 10-digit Indian mobile number.' };
@@ -112,10 +115,10 @@ function sanitizeParticipant(raw: unknown, strict: boolean): { value?: Participa
 
   return {
     value: {
-      name: name.slice(0, 120),
+      name: name.slice(0, 60),
       rollNumber: rollNumber.slice(0, 18),
       year: [1, 2, 3, 4].includes(yearNum) ? yearNum : 0,
-      email: email.slice(0, 160),
+      email: email.slice(0, 100),
       phone: phone.slice(0, 10),
     },
   };
@@ -181,6 +184,7 @@ async function verifyTurnstile(
     const host = result.hostname.toLowerCase();
     const isLocalHost = host === 'localhost' || host === '127.0.0.1';
     if (!isLocalHost && !allowedHostnames.includes(host)) {
+      console.warn('Turnstile hostname rejected:', { host, allowedHostnames });
       return {
         ok: false,
         code: 'CAPTCHA_HOSTNAME_INVALID',
@@ -336,17 +340,17 @@ Deno.serve(async (req) => {
   const rateSubject = ipHash || `sid:${sessionId}`;
 
   if (action === 'sync') {
-    const { data: allowedIp } = await sbAdmin.rpc('check_cyber_rate_limit', {
+    const { data: allowedIp, error: syncIpErr } = await sbAdmin.rpc('check_cyber_rate_limit', {
       p_bucket_key: `sync:ip:${rateSubject}`,
       p_window_seconds: 600,
-      p_max_hits: 90,
+      p_max_hits: 60,
     });
-    const { data: allowedSession } = await sbAdmin.rpc('check_cyber_rate_limit', {
+    const { data: allowedSession, error: syncSidErr } = await sbAdmin.rpc('check_cyber_rate_limit', {
       p_bucket_key: `sync:sid:${sessionId}`,
       p_window_seconds: 600,
-      p_max_hits: 45,
+      p_max_hits: 40,
     });
-    if (allowedIp === false || allowedSession === false) {
+    if (syncIpErr || syncSidErr || allowedIp === false || allowedSession === false) {
       return json({ ok: true }, 200, cors.headers);
     }
 
@@ -443,9 +447,10 @@ Deno.serve(async (req) => {
     );
   }
 
-  // Minimum interaction time anti-bot sanity check
-  const startedAt = Number(body.startedAt || 0);
-  if (startedAt > 0 && Date.now() - startedAt < MIN_DWELL_MS) {
+  // Mandatory dwell-time anti-bot check (reject missing/zero/future timestamps)
+  const startedAt = Number(body.startedAt);
+  const nowMs = Date.now();
+  if (!Number.isFinite(startedAt) || startedAt <= 0 || startedAt > nowMs + 30_000 || nowMs - startedAt < MIN_DWELL_MS) {
     return json(
       {
         ok: false,
